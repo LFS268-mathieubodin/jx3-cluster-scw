@@ -1,0 +1,8 @@
+apiVersion: project.jenkins-x.io/v1alpha1
+kind: PipelineCatalog
+metadata: {}
+spec:
+  repositories:
+  - gitRef: ef5b992083de79f3adf9b9bf4b327d46dc6c47c9
+    gitUrl: https://github.com/jenkins-x/jx3-pipeline-catalog
+    label: JX3 Pipeline Catalog
