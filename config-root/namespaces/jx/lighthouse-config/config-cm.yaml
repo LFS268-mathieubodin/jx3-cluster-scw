@@ -41,7 +41,7 @@ data:
         - needs-rebase
         repos:
         - LFS268-mathieubodin/jx3-cluster-scw
-      target_url: http://lighthouse-jx./merge/status
+      target_url: http://lighthouse-jx.51.159.11.239.nip.io/merge/status
 kind: ConfigMap
 metadata:
   name: config

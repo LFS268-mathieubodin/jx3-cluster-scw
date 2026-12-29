@@ -22,7 +22,7 @@ spec:
       labels:
         app: lighthouse-foghorn
       annotations:
-        jenkins-x.io/hash: '31df030808ae700f0197eed1a6ce42e11ad3374c1648d48768ac30d4b5e7b616'
+        jenkins-x.io/hash: 'f142bdb824ffcae908bf127b06008af69a0afb2d3962914012de4d1e0337ced6'
     spec:
       serviceAccountName: lighthouse-foghorn
       containers:

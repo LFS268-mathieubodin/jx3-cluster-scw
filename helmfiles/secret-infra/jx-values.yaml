@@ -36,7 +36,7 @@ jxRequirements:
   - key: staging
   - key: production
   ingress:
-    domain: change.me
+    domain: 51.159.11.239.nip.io
     kind: ingress
     namespaceSubDomain: -secret-infra.
     tls:

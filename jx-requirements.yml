@@ -21,7 +21,7 @@ spec:
   - key: staging
   - key: production
   ingress:
-    domain: ""
+    domain: 51.159.11.239.nip.io
     kind: ingress
     namespaceSubDomain: -jx.
     tls:
