@@ -1,0 +1,20 @@
+# Name of the ClusterSecretStore used by every ExternalSecret.
+# The store itself is created by hand, because it holds the Scaleway project ID
+# (see docs/jx3-cluster-scw.md).
+storeName: scaleway-secret-store
+
+# The chart is installed once per namespace (one release each, see helmfiles/secret-infra/helmfile.yaml),
+# because the boot job forces the namespace of a resource to the one of its release.
+# registryOnly (no default on purpose, set by the staging and production releases)
+# renders the registry secret only.
+
+# Scaleway Container Registry the pipelines push to (region Paris).
+# The password is the secret key of the IAM application, read from the Secret Manager
+# secret "registry-secret-key". The user name is not a secret.
+# "nologin" comes from the Scaleway CLI guide; the Kapsule guide uses the namespace name [to verify].
+registry:
+  host: rg.fr-par.scw.cloud
+  username: nologin
+
+# bucketrepoUrl (S3 URL of the bucket used by bucketrepo) has no default on purpose:
+# it is set in helmfiles/secret-infra/scw-secrets-values.yaml, and the chart fails without it.

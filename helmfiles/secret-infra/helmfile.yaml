@@ -1,0 +1,47 @@
+environments:
+  default:
+    values:
+    - jx-values.yaml
+---
+repositories:
+- name: external-secrets-operator-oci
+  url: ghcr.io/external-secrets/charts
+  oci: true
+releases:
+- chart: external-secrets-operator-oci/external-secrets
+  version: 2.12.0
+  name: external-secrets
+  namespace: secret-infra
+  values:
+  - jx-values.yaml
+  - ../../versionStream/charts/external-secrets-operator-oci/external-secrets/values.yaml.gotmpl
+  - values-override.yaml
+- chart: ../../charts/scw-secrets
+  needs:
+  - secret-infra/external-secrets
+  name: scw-secrets
+  namespace: jx
+  values:
+  - scw-secrets-values.yaml
+  - ../../charts/scw-secrets/values.yaml
+  - jx-values.yaml
+- chart: ../../charts/scw-secrets
+  needs:
+  - secret-infra/external-secrets
+  name: scw-secrets-staging
+  namespace: jx-staging
+  values:
+  - scw-secrets-values.yaml
+  - scw-secrets-registry-values.yaml
+  - ../../charts/scw-secrets/values.yaml
+  - jx-values.yaml
+- chart: ../../charts/scw-secrets
+  needs:
+  - secret-infra/external-secrets
+  name: scw-secrets-production
+  namespace: jx-production
+  values:
+  - scw-secrets-values.yaml
+  - scw-secrets-registry-values.yaml
+  - ../../charts/scw-secrets/values.yaml
+  - jx-values.yaml

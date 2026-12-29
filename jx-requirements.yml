@@ -6,22 +6,23 @@ spec:
     schedule: ""
   cluster:
     chartRepository: http://bucketrepo.jx.svc.cluster.local/bucketrepo/charts
-    clusterName: kind
-    devEnvApprovers:
-    - todo
-    environmentGitOwner: todo
+    clusterName: lfs268
+    dockerRegistryOrg: lfs268-registry
+    environmentGitOwner: LFS268-mathieubodin
     gitKind: github
     gitName: github
     gitServer: https://github.com
     provider: kubernetes
-    registry: ghcr.io
+    registry: rg.fr-par.scw.cloud
   environments:
   - key: dev
+    owner: LFS268-mathieubodin
+    repository: jx3-cluster-scw
   - key: staging
   - key: production
   ingress:
     domain: ""
-    externalDNS: false
+    kind: ingress
     namespaceSubDomain: -jx.
     tls:
       email: ""

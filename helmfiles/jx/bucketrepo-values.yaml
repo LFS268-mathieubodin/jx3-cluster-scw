@@ -1,0 +1,14 @@
+# S3 credentials file for the bucket, mounted from the Secret bucketrepo-s3-credentials
+# (created by the scw-secrets chart from Scaleway Secret Manager)
+env:
+  AWS_SHARED_CREDENTIALS_FILE: /s3/credentials
+
+extraVolumeMounts:
+- name: s3-credentials
+  mountPath: /s3
+  readOnly: true
+
+extraVolumes:
+- name: s3-credentials
+  secret:
+    secretName: bucketrepo-s3-credentials

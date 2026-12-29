@@ -1,0 +1,5 @@
+apiVersion: v2
+name: scw-secrets
+description: ClusterSecretStore and ExternalSecrets backed by Scaleway Secret Manager
+type: application
+version: 0.1.0
