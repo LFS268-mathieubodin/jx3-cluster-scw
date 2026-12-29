@@ -1,0 +1,32 @@
+# Source: ingress-nginx/templates/controller-service-metrics.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kapp.k14s.io/change-group: 'apps.jenkins-x.io/ingress-nginx'
+    meta.helm.sh/release-name: 'nginx-ingress'
+    meta.helm.sh/release-namespace: 'nginx'
+    prometheus.io/port: "10254"
+    prometheus.io/scrape: "true"
+  labels:
+    app.kubernetes.io/component: controller
+    app.kubernetes.io/instance: nginx-ingress
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: ingress-nginx
+    app.kubernetes.io/part-of: ingress-nginx
+    app.kubernetes.io/version: "1.15.1"
+    gitops.jenkins-x.io/pipeline: 'namespaces'
+    helm.sh/chart: ingress-nginx-4.15.1
+  name: ingress-nginx-controller-metrics
+  namespace: nginx
+spec:
+  type: ClusterIP
+  ports:
+  - name: metrics
+    port: 10254
+    protocol: TCP
+    targetPort: metrics
+  selector:
+    app.kubernetes.io/name: ingress-nginx
+    app.kubernetes.io/instance: nginx-ingress
+    app.kubernetes.io/component: controller
