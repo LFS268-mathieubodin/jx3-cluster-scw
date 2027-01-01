@@ -1,0 +1,21 @@
+# Source: lets-encrypt/templates/certificate.yaml
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: lfs268-gateway
+  annotations:
+    meta.helm.sh/release-name: 'lets-encrypt'
+    meta.helm.sh/release-namespace: 'envoy-gateway-system'
+  namespace: envoy-gateway-system
+  labels:
+    gitops.jenkins-x.io/pipeline: 'namespaces'
+spec:
+  secretName: lfs268-gateway-tls
+  issuerRef:
+    group: cert-manager.io
+    kind: ClusterIssuer
+    name: letsencrypt-staging
+  dnsNames:
+  - hook-jx.lfs268.famillebodin.org
+  - dashboard-jx.lfs268.famillebodin.org
+  - bucketrepo-jx.lfs268.famillebodin.org

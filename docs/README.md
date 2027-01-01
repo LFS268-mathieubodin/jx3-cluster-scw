@@ -85,6 +85,13 @@
 	      <td></td>
 	    </tr>
     <tr>
+	      <td>lets-encrypt</td>
+	      <td title=''> ../charts/lets-encrypt</td>
+	      <td></td>
+	      <td></td>
+	      <td></td>
+	    </tr>
+    <tr>
 		      <td colspan='5'><h3>cert-manager</h3></td>
 		    </tr>
 	    <tr>

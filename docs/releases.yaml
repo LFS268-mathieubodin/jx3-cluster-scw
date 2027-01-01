@@ -1,8 +1,8 @@
 - namespace: secret-infra
   path: helmfiles/secret-infra/helmfile.yaml
   releases:
-  - firstDeployed: "2027-01-01T11:17:02Z"
-    lastDeployed: "2027-01-01T11:17:02Z"
+  - firstDeployed: "2027-01-01T14:00:58Z"
+    lastDeployed: "2027-01-01T14:00:58Z"
     name: external-secrets
     releaseName: external-secrets
     repositoryName: external-secrets-operator-oci
@@ -104,8 +104,8 @@
 - namespace: envoy-gateway-system
   path: helmfiles/envoy-gateway-system/helmfile.yaml
   releases:
-  - firstDeployed: "2027-01-01T11:17:02Z"
-    lastDeployed: "2027-01-01T11:17:02Z"
+  - firstDeployed: "2027-01-01T14:00:58Z"
+    lastDeployed: "2027-01-01T14:00:58Z"
     name: gateway-helm
     releaseName: gateway-helm
     repositoryName: envoyproxy
@@ -114,11 +114,14 @@
   - name: ../charts/gateway
     releaseName: envoy-gateway
     repositoryName: ..
+  - name: ../charts/lets-encrypt
+    releaseName: lets-encrypt
+    repositoryName: ..
 - namespace: cert-manager
   path: helmfiles/cert-manager/helmfile.yaml
   releases:
-  - firstDeployed: "2027-01-01T11:17:02Z"
-    lastDeployed: "2027-01-01T11:17:02Z"
+  - firstDeployed: "2027-01-01T14:00:58Z"
+    lastDeployed: "2027-01-01T14:00:58Z"
     name: cert-manager
     releaseName: cert-manager
     repositoryName: certmanager-oci
