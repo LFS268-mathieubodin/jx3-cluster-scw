@@ -1,0 +1,12 @@
+# Source: gateway/templates/gatewayclass.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: envoy-gatewayclass
+  annotations:
+    meta.helm.sh/release-name: 'envoy-gateway'
+    meta.helm.sh/release-namespace: 'envoy-gateway-system'
+  labels:
+    gitops.jenkins-x.io/pipeline: 'cluster'
+spec:
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller

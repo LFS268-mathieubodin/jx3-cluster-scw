@@ -1,0 +1,22 @@
+# Source: gateway-helm/templates/certgen-rbac.yaml
+apiVersion: v1
+kind: ServiceAccount
+# Disable token automounting on the ServiceAccount by default to satisfy
+# Kubescape control C-0034. Pods that need Kubernetes API access explicitly
+# enable automountServiceAccountToken in their pod spec.
+automountServiceAccountToken: false
+metadata:
+  name: gateway-helm-certgen
+  namespace: envoy-gateway-system
+  labels:
+    app.kubernetes.io/instance: gateway-helm
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: gateway-helm
+    app.kubernetes.io/version: "v1.10.1"
+    gitops.jenkins-x.io/pipeline: 'namespaces'
+    helm.sh/chart: gateway-helm-1.10.1
+  annotations:
+    "helm.sh/hook": pre-install, pre-upgrade
+    "helm.sh/hook-weight": "-1" # Ensure rbac is created before the certgen job when using ArgoCD or Flux.
+    meta.helm.sh/release-name: 'gateway-helm'
+    meta.helm.sh/release-namespace: 'envoy-gateway-system'

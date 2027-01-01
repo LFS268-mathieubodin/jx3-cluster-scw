@@ -1,0 +1,29 @@
+# Source: cert-manager/templates/cainjector-rbac.yaml
+# leader election rules
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: cert-manager-cainjector:leaderelection
+  namespace: cert-manager
+  labels:
+    app: cainjector
+    app.kubernetes.io/component: cainjector
+    app.kubernetes.io/instance: cert-manager
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: cainjector
+    app.kubernetes.io/version: v1.22.0
+    gitops.jenkins-x.io/pipeline: 'namespaces'
+    helm.sh/chart: cert-manager-v1.22.0
+  annotations:
+    meta.helm.sh/release-name: 'cert-manager'
+    meta.helm.sh/release-namespace: 'cert-manager'
+rules:
+# Used for leader election by the cainjector manager, see LeaderElectionID
+# in cmd/cainjector/app/controller.go
+- apiGroups: ["coordination.k8s.io"]
+  resources: ["leases"]
+  resourceNames: ["cert-manager-cainjector-leader-election"]
+  verbs: ["get", "update", "patch"]
+- apiGroups: ["coordination.k8s.io"]
+  resources: ["leases"]
+  verbs: ["create"]

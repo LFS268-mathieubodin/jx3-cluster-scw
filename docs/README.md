@@ -36,7 +36,7 @@
 	      <td>jx-pipelines-visualizer</td>
 	      <td title='Web UI for Jenkins X, with a clear goal - visualize the pipelines - and their logs.'><a href='https://github.com/jenkins-x/jx-pipelines-visualizer'> <img src='https://raw.githubusercontent.com/jenkins-x/jenkins-x-website/master/images/logo/jenkinsx-icon-color.svg' width='24px' height='24px'> jx-pipelines-visualizer</a></td>
 	      <td>1.8.28</td>
-	      <td><a href='http://dashboard-jx.change.me'>view</a></td>
+	      <td></td>
 	      <td><a href='https://github.com/jenkins-x/jx-pipelines-visualizer'>0</a> <a href='https://github.com/jenkins-x/jx-pipelines-visualizer.git'>1</a> </td>
 	    </tr>
     <tr>
@@ -68,12 +68,29 @@
 	      <td><a href='https://github.com/jenkins-x-plugins/jx-build-controller'>0</a> <a href='https://github.com/jenkins-x-plugins/jx-build-controller.git'>1</a> </td>
 	    </tr>
     <tr>
-		      <td colspan='5'><h3>nginx</h3></td>
+		      <td colspan='5'><h3>envoy-gateway-system</h3></td>
 		    </tr>
 	    <tr>
-	      <td>nginx-ingress</td>
-	      <td title=''> ingress-nginx</td>
-	      <td>v4.15.1</td>
+	      <td>gateway-helm</td>
+	      <td title=''> gateway-helm</td>
+	      <td>1.10.1</td>
+	      <td></td>
+	      <td></td>
+	    </tr>
+    <tr>
+	      <td>envoy-gateway</td>
+	      <td title=''> ../charts/gateway</td>
+	      <td></td>
+	      <td></td>
+	      <td></td>
+	    </tr>
+    <tr>
+		      <td colspan='5'><h3>cert-manager</h3></td>
+		    </tr>
+	    <tr>
+	      <td>cert-manager</td>
+	      <td title=''> cert-manager</td>
+	      <td>v1.22.0</td>
 	      <td></td>
 	      <td></td>
 	    </tr>

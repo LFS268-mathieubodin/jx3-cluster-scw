@@ -26,7 +26,7 @@ spec:
     metadata:
       annotations:
         ad.datadoghq.com/keeper.logs: '[{"source":"lighthouse","service":"keeper"}]'
-        jenkins-x.io/hash: 'f142bdb824ffcae908bf127b06008af69a0afb2d3962914012de4d1e0337ced6'
+        jenkins-x.io/hash: 'dd7e7c5bd4d249ec73014c3fa73dc32a137d8eac93a1dcf2aa876d6358cf1652'
         prometheus.io/port: "9090"
         prometheus.io/scrape: "true"
       labels:

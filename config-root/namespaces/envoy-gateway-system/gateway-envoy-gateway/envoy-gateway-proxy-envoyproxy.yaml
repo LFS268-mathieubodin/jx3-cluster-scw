@@ -1,0 +1,39 @@
+# Source: gateway/templates/envoyproxy.yaml
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyProxy
+metadata:
+  name: envoy-gateway-proxy
+  namespace: envoy-gateway-system
+  annotations:
+    meta.helm.sh/release-name: 'envoy-gateway'
+    meta.helm.sh/release-namespace: 'envoy-gateway-system'
+  labels:
+    gitops.jenkins-x.io/pipeline: 'namespaces'
+spec:
+  provider:
+    type: Kubernetes
+    kubernetes:
+      envoyService:
+        type: LoadBalancer
+      envoyDeployment:
+        replicas: 2
+        pod:
+          labels:
+            app.kubernetes.io/part-of: lfs268-gateway
+          # At most one more pod on a node than on any other: with 2 nodes and 2 replicas, one
+          # per node. A rolling update can still start a new pod before the old one stops, and
+          # with a single node both replicas can run on it.
+          topologySpreadConstraints:
+          - maxSkew: 1
+            topologyKey: kubernetes.io/hostname
+            whenUnsatisfiable: DoNotSchedule
+            labelSelector:
+              matchLabels:
+                app.kubernetes.io/part-of: lfs268-gateway
+        container:
+          resources:
+            limits:
+              memory: 256Mi
+            requests:
+              cpu: 50m
+              memory: 128Mi

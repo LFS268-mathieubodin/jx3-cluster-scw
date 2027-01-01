@@ -21,7 +21,7 @@ spec:
     metadata:
       labels:
         app: lighthouse-tekton-controller
-      annotations: {jenkins-x.io/hash: 'f142bdb824ffcae908bf127b06008af69a0afb2d3962914012de4d1e0337ced6'}
+      annotations: {jenkins-x.io/hash: 'dd7e7c5bd4d249ec73014c3fa73dc32a137d8eac93a1dcf2aa876d6358cf1652'}
     spec:
       serviceAccountName: lighthouse-tekton-controller
       containers:
@@ -30,7 +30,7 @@ spec:
         imagePullPolicy: IfNotPresent
         args:
         - --namespace=jx
-        - --dashboard-url=http://dashboard-jx.51.159.11.239.nip.io
+        - --dashboard-url=http://dashboard-jx.lfs268.famillebodin.org
         - --dashboard-template=namespaces/{{ .Namespace }}/pipelineruns/{{ .PipelineRun }}
         - --enable-rerun-status-update=false
         - --skip-terminated-reconciles=false

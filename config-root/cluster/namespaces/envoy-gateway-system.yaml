@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  labels:
+    gitops.jenkins-x.io/pipeline: 'cluster'
+    name: envoy-gateway-system
+    team: 'jx'
+  name: envoy-gateway-system
+spec: {}
+status: {}

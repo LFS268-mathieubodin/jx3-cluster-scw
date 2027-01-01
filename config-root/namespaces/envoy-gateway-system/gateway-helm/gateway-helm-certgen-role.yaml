@@ -1,0 +1,27 @@
+# Source: gateway-helm/templates/certgen-rbac.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: gateway-helm-certgen
+  namespace: envoy-gateway-system
+  labels:
+    app.kubernetes.io/instance: gateway-helm
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: gateway-helm
+    app.kubernetes.io/version: "v1.10.1"
+    gitops.jenkins-x.io/pipeline: 'namespaces'
+    helm.sh/chart: gateway-helm-1.10.1
+  annotations:
+    "helm.sh/hook": pre-install, pre-upgrade
+    "helm.sh/hook-weight": "-1" # Ensure rbac is created before the certgen job when using ArgoCD or Flux.
+    meta.helm.sh/release-name: 'gateway-helm'
+    meta.helm.sh/release-namespace: 'envoy-gateway-system'
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - secrets
+  verbs:
+  - get
+  - create
+  - update

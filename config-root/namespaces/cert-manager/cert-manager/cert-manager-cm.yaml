@@ -1,0 +1,24 @@
+# Source: cert-manager/templates/controller-config.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cert-manager
+  namespace: cert-manager
+  labels:
+    app: cert-manager
+    app.kubernetes.io/component: controller
+    app.kubernetes.io/instance: cert-manager
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: cert-manager
+    app.kubernetes.io/version: v1.22.0
+    gitops.jenkins-x.io/pipeline: 'namespaces'
+    helm.sh/chart: cert-manager-v1.22.0
+  annotations:
+    meta.helm.sh/release-name: 'cert-manager'
+    meta.helm.sh/release-namespace: 'cert-manager'
+data:
+  config.yaml: |
+    apiVersion: controller.config.cert-manager.io/v1alpha1
+    gatewayAPI:
+      enabled: true
+    kind: ControllerConfiguration
