@@ -42,7 +42,7 @@ jxRequirements:
     tls:
       email: lecon-annexe3f@icloud.com
       enabled: true
-      production: false
+      production: true
   pipelineUser:
     username: mathieubodin
   repository: bucketrepo
