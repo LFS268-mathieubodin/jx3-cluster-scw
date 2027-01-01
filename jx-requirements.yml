@@ -21,12 +21,12 @@ spec:
   - key: staging
   - key: production
   ingress:
-    domain: 51.159.11.239.nip.io
-    kind: ingress
+    domain: lfs268.famillebodin.org
+    kind: httproute
     namespaceSubDomain: -jx.
     tls:
-      email: ""
-      enabled: false
+      email: lecon-annexe3f@icloud.com
+      enabled: true
       production: false
   pipelineUser:
     username: mathieubodin

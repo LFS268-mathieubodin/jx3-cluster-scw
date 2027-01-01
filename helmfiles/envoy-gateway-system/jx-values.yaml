@@ -21,25 +21,30 @@ jxRequirements:
     schedule: ""
   cluster:
     chartRepository: http://bucketrepo.jx.svc.cluster.local/bucketrepo/charts
-    clusterName: kind
-    environmentGitOwner: todo
+    clusterName: lfs268
+    dockerRegistryOrg: lfs268-registry
+    environmentGitOwner: LFS268-mathieubodin
     gitKind: github
     gitName: github
     gitServer: https://github.com
     provider: kubernetes
-    registry: ghcr.io
+    registry: rg.fr-par.scw.cloud
   environments:
   - key: dev
+    owner: LFS268-mathieubodin
+    repository: jx3-cluster-scw
   - key: staging
   - key: production
   ingress:
-    domain: change.me
-    kind: ingress
+    domain: lfs268.famillebodin.org
+    kind: httproute
     namespaceSubDomain: -envoy-gateway-system.
     tls:
-      email: ""
-      enabled: false
+      email: lecon-annexe3f@icloud.com
+      enabled: true
       production: false
+  pipelineUser:
+    username: mathieubodin
   repository: bucketrepo
   secretStorage: local
   vault: {}
@@ -47,13 +52,13 @@ jxRequirements:
 jxRequirementsIngressExternalDNS:
   enabled: false
 jxRequirementsIngressHTTPRoute:
-  enabled: false
-jxRequirementsIngressHTTPRouteTLS:
-  enabled: false
-jxRequirementsIngressResource:
   enabled: true
-jxRequirementsIngressTLS:
+jxRequirementsIngressHTTPRouteTLS:
+  enabled: true
+jxRequirementsIngressResource:
   enabled: false
+jxRequirementsIngressTLS:
+  enabled: true
 jxRequirementsKuberhealthy:
   enabled: false
 jxRequirementsTLSCheck:

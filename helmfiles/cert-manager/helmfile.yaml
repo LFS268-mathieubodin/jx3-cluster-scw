@@ -1,0 +1,19 @@
+environments:
+  default:
+    values:
+    - jx-values.yaml
+---
+namespace: cert-manager
+repositories:
+- name: certmanager-oci
+  url: quay.io/jetstack/charts
+  oci: true
+releases:
+- chart: certmanager-oci/cert-manager
+  version: v1.22.0
+  condition: jxRequirementsIngressHTTPRouteTLS.enabled
+  name: cert-manager
+  labels:
+    values.jenkins-x.io: no-jx-values
+  values:
+  - cert-manager-values.yaml

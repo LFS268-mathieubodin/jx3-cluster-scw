@@ -1,0 +1,19 @@
+{{- if .Values.jxRequirements.ingress.tls.enabled }}
+# Redirects every request received in clear text to HTTPS. The route of the Let's Encrypt
+# challenge has a host and an exact path, so it takes precedence over this catch-all route.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ .Release.Name }}-http-redirect
+  namespace: {{ .Release.Namespace }}
+spec:
+  parentRefs:
+  - name: {{ .Release.Name }}
+    sectionName: http
+  rules:
+  - filters:
+    - type: RequestRedirect
+      requestRedirect:
+        scheme: https
+        statusCode: 301
+{{- end }}

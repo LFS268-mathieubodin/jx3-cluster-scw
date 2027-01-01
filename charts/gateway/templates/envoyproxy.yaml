@@ -1,0 +1,29 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyProxy
+metadata:
+  name: {{ .Release.Name }}-proxy
+  namespace: {{ .Release.Namespace }}
+spec:
+  provider:
+    type: Kubernetes
+    kubernetes:
+      envoyService:
+        type: LoadBalancer
+      envoyDeployment:
+        replicas: {{ .Values.envoyProxy.replicas }}
+        pod:
+          labels:
+            {{- toYaml .Values.envoyProxy.podLabel | nindent 12 }}
+          # At most one more pod on a node than on any other: with 2 nodes and 2 replicas, one
+          # per node. A rolling update can still start a new pod before the old one stops, and
+          # with a single node both replicas can run on it.
+          topologySpreadConstraints:
+          - maxSkew: 1
+            topologyKey: kubernetes.io/hostname
+            whenUnsatisfiable: DoNotSchedule
+            labelSelector:
+              matchLabels:
+                {{- toYaml .Values.envoyProxy.podLabel | nindent 16 }}
+        container:
+          resources:
+            {{- toYaml .Values.envoyProxy.resources | nindent 12 }}

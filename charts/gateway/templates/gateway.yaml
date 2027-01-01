@@ -1,0 +1,37 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: {{ .Release.Name }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  gatewayClassName: {{ .Values.gatewayClass.name }}
+  infrastructure:
+    parametersRef:
+      group: gateway.envoyproxy.io
+      kind: EnvoyProxy
+      name: {{ .Release.Name }}-proxy
+  listeners:
+  # Clear text: only the routes of this namespace (the redirection to HTTPS and the temporary
+  # route of the Let's Encrypt challenge) can attach. The routes of Jenkins X and of the
+  # applications, in other namespaces, are served by the listener https only.
+  - name: http
+    port: 80
+    protocol: HTTP
+    allowedRoutes:
+      namespaces:
+        from: Same
+  {{- if .Values.jxRequirements.ingress.tls.enabled }}
+  # Until the certificate exists, this listener is not valid (ResolvedRefs=False,
+  # InvalidCertificateRef) and Envoy does not serve it. The listener http is not affected.
+  - name: https
+    port: 443
+    protocol: HTTPS
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - kind: Secret
+        name: {{ .Values.tls.secretName }}
+    allowedRoutes:
+      namespaces:
+        from: All
+  {{- end }}

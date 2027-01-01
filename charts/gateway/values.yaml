@@ -1,0 +1,31 @@
+# The release must be named "envoy-gateway" and installed in the namespace "envoy-gateway-system"
+# (see helmfiles/envoy-gateway-system/helmfile.yaml): the Jenkins X charts hardcode the Gateway
+# they attach their routes to (name envoy-gateway, namespace envoy-gateway-system).
+#
+# The chart reads jxRequirements (domain, ingress.tls.enabled) from jx-values.yaml, which the
+# boot job generates from jx-requirements.yml. It fails to render if that file is not given.
+
+# Class served by Envoy Gateway. The controller name is the default one of the gateway-helm chart.
+gatewayClass:
+  name: envoy-gatewayclass
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller
+
+envoyProxy:
+  # One replica per node: see topologySpreadConstraints in templates/envoyproxy.yaml.
+  replicas: 2
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 256Mi
+  # Label added to the proxy pods, used by the spread constraint.
+  podLabel:
+    app.kubernetes.io/part-of: lfs268-gateway
+
+tls:
+  # Secret served by the listener https. It is created by cert-manager from the Certificate of
+  # charts/lets-encrypt, which must use the same name. The name is the same for the staging and
+  # the production issuers, so the Gateway keeps serving the previous certificate while a new one
+  # is issued.
+  secretName: lfs268-gateway-tls

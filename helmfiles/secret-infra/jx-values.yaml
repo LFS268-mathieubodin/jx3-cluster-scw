@@ -36,12 +36,12 @@ jxRequirements:
   - key: staging
   - key: production
   ingress:
-    domain: 51.159.11.239.nip.io
-    kind: ingress
+    domain: lfs268.famillebodin.org
+    kind: httproute
     namespaceSubDomain: -secret-infra.
     tls:
-      email: ""
-      enabled: false
+      email: lecon-annexe3f@icloud.com
+      enabled: true
       production: false
   pipelineUser:
     username: mathieubodin
@@ -52,13 +52,13 @@ jxRequirements:
 jxRequirementsIngressExternalDNS:
   enabled: false
 jxRequirementsIngressHTTPRoute:
-  enabled: false
-jxRequirementsIngressHTTPRouteTLS:
-  enabled: false
-jxRequirementsIngressResource:
   enabled: true
-jxRequirementsIngressTLS:
+jxRequirementsIngressHTTPRouteTLS:
+  enabled: true
+jxRequirementsIngressResource:
   enabled: false
+jxRequirementsIngressTLS:
+  enabled: true
 jxRequirementsKuberhealthy:
   enabled: false
 jxRequirementsTLSCheck:

@@ -1,0 +1,24 @@
+# Values of cert-manager v1.22.0 (chart deploy/charts/cert-manager).
+#
+# The version stream ships values for an older release (v1.15.5): they are not used here.
+# The repository name "certmanager-oci" is chosen so that "jx gitops helmfile resolve" finds no
+# values file for it in the version stream.
+
+crds:
+  # The chart installs its own custom resource definitions.
+  enabled: true
+
+config:
+  # cert-manager creates the temporary HTTPRoute of the HTTP-01 challenge on the Gateway.
+  gatewayAPI:
+    enabled: true
+
+global:
+  leaderElection:
+    # Default is kube-system. The boot job moves every namespaced resource of a release to the
+    # release namespace, including the leader election Role: the lease must be in that namespace.
+    namespace: cert-manager
+
+startupapicheck:
+  # Post-install check, run as a Job: not needed, and an applied Job cannot be updated.
+  enabled: false
