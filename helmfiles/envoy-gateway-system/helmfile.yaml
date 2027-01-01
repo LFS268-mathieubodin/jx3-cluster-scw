@@ -24,3 +24,9 @@ releases:
   values:
   - ../../charts/gateway/values.yaml
   - jx-values.yaml
+- chart: ../../charts/lets-encrypt
+  condition: jxRequirementsIngressHTTPRouteTLS.enabled
+  name: lets-encrypt
+  values:
+  - ../../charts/lets-encrypt/values.yaml
+  - jx-values.yaml

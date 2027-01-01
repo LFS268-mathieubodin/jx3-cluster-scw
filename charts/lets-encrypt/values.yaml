@@ -1,0 +1,30 @@
+# The chart reads jxRequirements (domain, ingress.tls.email, ingress.tls.production) from
+# jx-values.yaml, which the boot job generates from jx-requirements.yml. It fails to render if that
+# file is not given.
+
+# ACME directories of Let's Encrypt. One ClusterIssuer "letsencrypt-<key>" is created for each.
+# The certificate is signed by "production" if ingress.tls.production is true, else by "staging".
+issuers:
+  staging: https://acme-staging-v02.api.letsencrypt.org/directory
+  production: https://acme-v02.api.letsencrypt.org/directory
+
+# Listener that answers the HTTP-01 challenge. It only accepts routes of its own namespace, where
+# cert-manager creates the temporary HTTPRoute because the Certificate lives there.
+gateway:
+  name: envoy-gateway
+  namespace: envoy-gateway-system
+  listener: http
+
+tls:
+  # Must be the same as tls.secretName of charts/gateway.
+  secretName: lfs268-gateway-tls
+
+# Host names of the certificate, without the domain. HTTP-01 cannot issue a wildcard certificate:
+# every host served over HTTPS must be listed here.
+platformHosts:
+  - hook-jx
+  - dashboard-jx
+  - bucketrepo-jx
+# Add the two hosts of an application before its first promotion,
+# for example "myapp-jx-staging" and "myapp-jx-production".
+appHosts: []
